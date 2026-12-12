@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选课系统 · CUHK(SZ)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6f5e'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E9%80%89%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- 登录 / 注册 -->
+<section id="auth" class="auth">
+  <div class="auth-brand">
+    <div class="logo">选</div>
+    <h1>选课系统</h1>
+    <p>Course Selection · CSC3170</p>
+  </div>
+
+  <div class="card auth-card">
+    <div class="segmented">
+      <button type="button" class="seg is-active" data-mode="login">登录</button>
+      <button type="button" class="seg" data-mode="register">注册</button>
+    </div>
+
+    <form id="login-form" class="form" novalidate>
+      <label class="field">
+        <span>用户名</span>
+        <input name="username" autocomplete="username" placeholder="例如 zhen001">
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
+      </label>
+      <p id="login-error" class="form-error" hidden></p>
+      <button class="btn btn-primary" type="submit">登录</button>
+      <p class="hint">
+        演示账号：学生 <code>zhen001 / Zhen12345</code><br>
+        管理员 <code>jia001 / Jia12345</code>
+      </p>
+    </form>
+
+    <form id="register-form" class="form" hidden>
+      <label class="field">
+        <span>用户名</span>
+        <input name="username" autocomplete="username" placeholder="3–40 位字母、数字或下划线">
+      </label>
+      <label class="field">
+        <span>姓名</span>
+        <input name="name" autocomplete="name" placeholder="真实姓名">
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input name="password" type="password" autocomplete="new-password" placeholder="至少 6 位">
+      </label>
+      <p id="register-error" class="form-error" hidden></p>
+      <button class="btn btn-primary" type="submit">注册学生账号</button>
+      <p class="hint">管理员账号由学校预置，不能自行注册。</p>
+    </form>
+  </div>
+</section>
+
+<!-- 主界面 -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="logo logo-sm">选</span><span>选课系统</span></div>
+      <nav id="nav" class="nav"></nav>
+      <div class="account">
+        <span id="who" class="who"></span>
+        <button id="logout" class="btn btn-ghost btn-sm" type="button">退出</button>
+      </div>
+    </div>
+  </header>
+  <main id="view" class="container"></main>
+</div>
+
+<!-- 确认弹窗（退课、删除课程等操作共用） -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-modal-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true"
+       aria-labelledby="modal-title" aria-describedby="modal-message">
+    <h3 id="modal-title">请确认</h3>
+    <p id="modal-message" class="modal-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="modal-cancel">取消</button>
+      <button type="button" class="btn btn-primary" id="modal-confirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
